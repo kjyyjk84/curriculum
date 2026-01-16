@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>권정윤 선생님과 함께하는 5학년 교육과정과 학습자료 연구실</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+
+        :root {
+            --primary-hue: 250;
+            --primary: hsl(var(--primary-hue), 80%, 60%);
+            --primary-dark: hsl(var(--primary-hue), 80%, 50%);
+            --secondary: hsl(30, 90%, 60%);
+            --accent: hsl(160, 80%, 45%);
+            --background: #0f172a;
+            --surface: rgba(30, 41, 59, 0.7);
+            --surface-hover: rgba(51, 65, 85, 0.8);
+            --text-main: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border: rgba(148, 163, 184, 0.1);
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+            background-color: var(--background);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(76, 29, 149, 0.2) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(13, 148, 136, 0.2) 0%, transparent 20%);
+        }
+
+        /* Layout & Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding-top: 2rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #a78bfa 0%, #2dd4bf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            letter-spacing: -0.05em;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Controls / Filters */
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .filter-btn {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            color: var(--text-secondary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 99px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-main);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            perspective: 1000px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 1.5rem;
+            padding: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            display: flex;
+            flex-direction: column;
+            animation: cardAppear 0.6s ease-out backwards;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .subject-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.35rem 0.75rem;
+            border-radius: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .subject-korean {
+            background: rgba(236, 72, 153, 0.2);
+            color: #f472b6;
+            border: 1px solid rgba(236, 72, 153, 0.3);
+        }
+
+        .subject-social {
+            background: rgba(234, 179, 8, 0.2);
+            color: #facc15;
+            border: 1px solid rgba(234, 179, 8, 0.3);
+        }
+
+        .subject-science {
+            background: rgba(56, 189, 248, 0.2);
+            color: #38bdf8;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+
+        .card-id {
+            font-size: 0.85rem;
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .card-inner-link {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: 2rem;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .card-link-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 0.85rem;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border-radius: 0.75rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+            margin-top: auto;
+        }
+
+        .card-inner-link:hover .card-link-button {
+            background: var(--primary);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+            border-color: var(--primary-dark);
+        }
+
+        .icon {
+            width: 1.2em;
+            height: 1.2em;
+            margin-right: 0.5rem;
+            fill: currentColor;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>권정윤 선생님과 함께하는<br>5학년 교육과정과 학습자료 연구실</h1>
+            <p class="subtitle">국가수준 교육과정의 핵심 내용을 시각적으로 탐색하세요.</p>
+        </header>
+
+        <div class="controls">
+            <button class="filter-btn active" data-filter="all">전체 보기</button>
+            <button class="filter-btn" data-filter="국어">국어</button>
+            <button class="filter-btn" data-filter="사회">사회</button>
+            <button class="filter-btn" data-filter="과학">과학</button>
+        </div>
+
+        <div class="grid" id="cardGrid">
+            <!-- Cards will be injected here via JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Data parsed from curriculum.ttl
+        const curriculumData = [
+            // 국어 (Korean)
+            { id: "5국01-01", subject: "국어", title: "대화에서 생략된 내용을 추론하며 듣는다", url: "https://www.ebs.co.kr/learning/dialog_inference_5" },
+            { id: "5국01-02", subject: "국어", title: "말하는 사람의 이유와 근거가 타당한지 평가하며 듣는다", url: "https://www.ebs.co.kr/learning/listening_reasoning_5" },
+            { id: "5국01-03", subject: "국어", title: "주제와 관련된 궁금한 내용을 질문하며 적극적으로 듣고 말한다", url: "https://www.ebs.co.kr/learning/questioning_5" },
+            { id: "5국01-04", subject: "국어", title: "면담의 절차를 이해하고 상대와 매체를 고려하여 면담한다", url: "https://www.ebs.co.kr/learning/interview_5" },
+            { id: "5국01-05", subject: "국어", title: "자료를 선별하여 핵심 정보를 중심으로 내용을 구성하고 매체를 활용하여 발표한다", url: "https://www.ebs.co.kr/learning/presentation_5" },
+            { id: "5국01-06", subject: "국어", title: "토의에 협력적으로 참여하며 서로의 의견을 비교하고 조정한다", url: "https://www.ebs.co.kr/learning/discussion_5" },
+            { id: "5국01-07", subject: "국어", title: "절차와 규칙을 지키고 타당한 이유와 근거를 제시하며 토론한다", url: "https://www.ebs.co.kr/learning/debate_5" },
+            { id: "5국02-01", subject: "국어", title: "글의 구조를 고려하며 주제나 주장을 파악하고 글 내용을 요약한다", url: "https://www.koreanlit.or.kr/summary_activity_5" },
+            { id: "5국02-02", subject: "국어", title: "글에서 생략된 내용이나 함축된 표현을 문맥을 고려하여 추론한다", url: "https://www.ebs.co.kr/learning/inference_5" },
+            { id: "5국02-03", subject: "국어", title: "글이나 자료를 읽고 내용의 타당성과 표현의 적절성을 평가한다", url: "https://www.koreanlit.or.kr/evaluation_5" },
+
+            // 사회 (Social Studies)
+            { id: "5사04-01", subject: "사회", title: "선사 시대와 고조선의 유적과 유물을 보고 당시 사람들의 생활을 추리한다", url: "https://www.history.go.kr/prehistoric_artifacts_5" },
+            { id: "5사04-02", subject: "사회", title: "역사 기록이나 유적과 유물에 나타난 고대 사람들의 생각과 생활을 추리한다", url: "https://www.history.go.kr/ancient_society_5" },
+            { id: "5사04-03", subject: "사회", title: "다양한 역사 자료를 활용하여 고려 시대 사회 모습과 사람들의 생활을 추리한다", url: "https://www.history.go.kr/goryeo_society_5" },
+            { id: "5사05-01", subject: "사회", title: "조선 시대 사람들의 생활과 유교 문화의 영향을 이해한다", url: "https://www.history.go.kr/chosun_confucian_life_5" },
+            { id: "5사05-02", subject: "사회", title: "조선 후기 사회·문화적 변화와 개항기 근대 문물 수용 과정에서 달라진 사람들의 생활을 이해한다", url: "https://www.history.go.kr/chosun_late_change_5" },
+            { id: "5사06-01", subject: "사회", title: "일제의 식민 통치와 이에 대한 저항이 사회와 생활에 미친 영향을 이해한다", url: "https://www.history.go.kr/japanese_colonial_5" },
+            { id: "5사06-02", subject: "사회", title: "광복과 6·25 전쟁이 사회와 생활에 미친 영향을 파악한다", url: "https://www.history.go.kr/korean_war_impact_5" },
+            { id: "5사08-01", subject: "사회", title: "민주주의에서 선거의 의미와 역할을 이해하고, 올바른 시민 태도를 기른다", url: "https://www.moi.go.kr/vote_guide_5" },
+            { id: "5사08-02", subject: "사회", title: "민주 국가에서 국회, 행정부, 법원이 하는 일과 권력 분립 이유를 이해한다", url: "https://www.moi.go.kr/branches_of_government_5" },
+            { id: "5사08-03", subject: "사회", title: "민주주의에서 미디어의 의미와 역할을 이해하고, 미디어 내용을 비판적으로 분석한다", url: "https://www.moi.go.kr/media_analysis_5" },
+
+            // 과학 (Science)
+            { id: "5과01-01", subject: "과학", title: "지층의 특징과 형성 과정을 관찰하고 모형으로 표현한다", url: "https://www.sciencekids.co.nz/geology/rock_layers_5.html" },
+            { id: "5과01-02", subject: "과학", title: "지층이 퇴적암으로 이루어짐을 알고, 알갱이 크기에 따라 분류할 수 있다", url: "https://www.sciencekids.co.nz/geology/sedimentary_rocks_5.html" },
+            { id: "5과01-03", subject: "과학", title: "화석의 생성 과정을 모형으로 설명하고 과거 생물과 환경을 추리한다", url: "https://www.sciencekids.co.nz/paleontology/fossils_5.html" },
+            { id: "5과02-01", subject: "과학", title: "물체를 보기 위해 빛이 있어야 함을 알고, 빛의 성질에 흥미를 느낀다", url: "https://phet.colorado.edu/en/simulation/legacy/geometric-optics" },
+            { id: "5과02-02", subject: "과학", title: "빛이 직진, 반사, 굴절하는 성질을 관찰하고 설명한다", url: "https://phet.colorado.edu/en/simulation/legacy/geometric-optics" },
+            { id: "5과02-03", subject: "과학", title: "거울과 렌즈의 쓰임새를 조사하고 창의적으로 장치를 만든다", url: "https://www.sciencekids.co.nz/light/mirrors_lenses_5.html" },
+            { id: "5과03-01", subject: "과학", title: "용해 현상을 이해하고, 용질 종류와 물 온도에 따라 녹는 양이 달라짐을 실험으로 확인한다", url: "https://www.chem4kids.com/files/matter_solubility_5.html" },
+            { id: "5과03-02", subject: "과학", title: "용질과 용매의 양에 따라 용액 진하기가 달라짐을 관찰하고 비교한다", url: "https://www.chem4kids.com/files/matter_solution_concentration_5.html" },
+            { id: "5과03-03", subject: "과학", title: "일상생활에서 용액 사용 사례를 조사하고 자료로 공유한다", url: "https://www.chem4kids.com/files/matter_solution_examples_5.html" },
+            { id: "5과04-01", subject: "과학", title: "뼈와 근육의 생김새를 관찰하고 모형으로 몸이 움직이는 원리를 설명한다", url: "https://www.sciencekids.co.nz/human_body/muscles_skeleton_5.html" }
+        ];
+
+        const cardGrid = document.getElementById('cardGrid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderCards(filter = 'all') {
+            cardGrid.innerHTML = '';
+
+            const filteredData = filter === 'all'
+                ? curriculumData
+                : curriculumData.filter(item => item.subject === filter);
+
+            filteredData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.animationDelay = `${index * 0.05}s`;
+
+                let subjectClass = '';
+                if (item.subject === '국어') subjectClass = 'subject-korean';
+                else if (item.subject === '사회') subjectClass = 'subject-social';
+                else if (item.subject === '과학') subjectClass = 'subject-science';
+
+                card.innerHTML = `
+                    <a href="${item.url}" target="_blank" class="card-inner-link">
+                        <div class="subject-badge ${subjectClass}">${item.subject}</div>
+                        <span class="card-id">${item.id}</span>
+                        <h3 class="card-title">${item.title}</h3>
+                        <div class="card-link-button">
+                            <svg class="icon" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                            </svg>
+                            학습 자료 보기
+                        </div>
+                    </a>
+                `;
+
+                cardGrid.appendChild(card);
+            });
+        }
+
+        // Event Listeners
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // Add active to clicked
+                btn.classList.add('active');
+                // Render
+                renderCards(btn.dataset.filter);
+            });
+        });
+
+        // Initial Render
+        renderCards();
+
+    </script>
+</body>
+
+</html>

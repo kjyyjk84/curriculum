@@ -1,0 +1,196 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix edu: <http://example.org/edu#> .
+@prefix achievement: <http://example.org/achievement#> .
+
+#############################
+### 5학년 국어 성취기준 ###
+#############################
+
+achievement:5국01-01
+    rdf:type edu:AchievementStandard ;
+    dc:title "대화에서 생략된 내용을 추론하며 듣는다" ;
+    edu:subject "국어" ;
+    edu:learningResource <https://www.ebs.co.kr/learning/dialog_inference_5> .
+
+achievement:5국01-02
+    rdf:type edu:AchievementStandard ;
+    dc:title "말하는 사람의 이유와 근거가 타당한지 평가하며 듣는다" ;
+    edu:subject "국어" ;
+    edu:learningResource <https://www.ebs.co.kr/learning/listening_reasoning_5> .
+
+achievement:5국01-03
+    rdf:type edu:AchievementStandard ;
+    dc:title "주제와 관련된 궁금한 내용을 질문하며 적극적으로 듣고 말한다" ;
+    edu:subject "국어" ;
+    edu:learningResource <https://www.ebs.co.kr/learning/questioning_5> .
+
+achievement:5국01-04
+    rdf:type edu:AchievementStandard ;
+    dc:title "면담의 절차를 이해하고 상대와 매체를 고려하여 면담한다" ;
+    edu:subject "국어" ;
+    edu:learningResource <https://www.ebs.co.kr/learning/interview_5> .
+
+achievement:5국01-05
+    rdf:type edu:AchievementStandard ;
+    dc:title "자료를 선별하여 핵심 정보를 중심으로 내용을 구성하고 매체를 활용하여 발표한다" ;
+    edu:subject "국어" ;
+    edu:learningResource <https://www.ebs.co.kr/learning/presentation_5> .
+
+achievement:5국01-06
+    rdf:type edu:AchievementStandard ;
+    dc:title "토의에 협력적으로 참여하며 서로의 의견을 비교하고 조정한다" ;
+    edu:subject "국어" ;
+    edu:learningResource <https://www.ebs.co.kr/learning/discussion_5> .
+
+achievement:5국01-07
+    rdf:type edu:AchievementStandard ;
+    dc:title "절차와 규칙을 지키고 타당한 이유와 근거를 제시하며 토론한다" ;
+    edu:subject "국어" ;
+    edu:learningResource <https://www.ebs.co.kr/learning/debate_5> .
+
+achievement:5국02-01
+    rdf:type edu:AchievementStandard ;
+    dc:title "글의 구조를 고려하며 주제나 주장을 파악하고 글 내용을 요약한다" ;
+    edu:subject "국어" ;
+    edu:learningResource <https://www.koreanlit.or.kr/summary_activity_5> .
+
+achievement:5국02-02
+    rdf:type edu:AchievementStandard ;
+    dc:title "글에서 생략된 내용이나 함축된 표현을 문맥을 고려하여 추론한다" ;
+    edu:subject "국어" ;
+    edu:learningResource <https://www.ebs.co.kr/learning/inference_5> .
+
+achievement:5국02-03
+    rdf:type edu:AchievementStandard ;
+    dc:title "글이나 자료를 읽고 내용의 타당성과 표현의 적절성을 평가한다" ;
+    edu:subject "국어" ;
+    edu:learningResource <https://www.koreanlit.or.kr/evaluation_5> .
+
+#############################
+### 5학년 사회 성취기준 ###
+#############################
+
+achievement:5사04-01
+    rdf:type edu:AchievementStandard ;
+    dc:title "선사 시대와 고조선의 유적과 유물을 보고 당시 사람들의 생활을 추리한다" ;
+    edu:subject "사회" ;
+    edu:learningResource <https://www.history.go.kr/prehistoric_artifacts_5> .
+
+achievement:5사04-02
+    rdf:type edu:AchievementStandard ;
+    dc:title "역사 기록이나 유적과 유물에 나타난 고대 사람들의 생각과 생활을 추리한다" ;
+    edu:subject "사회" ;
+    edu:learningResource <https://www.history.go.kr/ancient_society_5> .
+
+achievement:5사04-03
+    rdf:type edu:AchievementStandard ;
+    dc:title "다양한 역사 자료를 활용하여 고려 시대 사회 모습과 사람들의 생활을 추리한다" ;
+    edu:subject "사회" ;
+    edu:learningResource <https://www.history.go.kr/goryeo_society_5> .
+
+achievement:5사05-01
+    rdf:type edu:AchievementStandard ;
+    dc:title "조선 시대 사람들의 생활과 유교 문화의 영향을 이해한다" ;
+    edu:subject "사회" ;
+    edu:learningResource <https://www.history.go.kr/chosun_confucian_life_5> .
+
+achievement:5사05-02
+    rdf:type edu:AchievementStandard ;
+    dc:title "조선 후기 사회·문화적 변화와 개항기 근대 문물 수용 과정에서 달라진 사람들의 생활을 이해한다" ;
+    edu:subject "사회" ;
+    edu:learningResource <https://www.history.go.kr/chosun_late_change_5> .
+
+achievement:5사06-01
+    rdf:type edu:AchievementStandard ;
+    dc:title "일제의 식민 통치와 이에 대한 저항이 사회와 생활에 미친 영향을 이해한다" ;
+    edu:subject "사회" ;
+    edu:learningResource <https://www.history.go.kr/japanese_colonial_5> .
+
+achievement:5사06-02
+    rdf:type edu:AchievementStandard ;
+    dc:title "광복과 6·25 전쟁이 사회와 생활에 미친 영향을 파악한다" ;
+    edu:subject "사회" ;
+    edu:learningResource <https://www.history.go.kr/korean_war_impact_5> .
+
+achievement:5사08-01
+    rdf:type edu:AchievementStandard ;
+    dc:title "민주주의에서 선거의 의미와 역할을 이해하고, 올바른 시민 태도를 기른다" ;
+    edu:subject "사회" ;
+    edu:learningResource <https://www.moi.go.kr/vote_guide_5> .
+
+achievement:5사08-02
+    rdf:type edu:AchievementStandard ;
+    dc:title "민주 국가에서 국회, 행정부, 법원이 하는 일과 권력 분립 이유를 이해한다" ;
+    edu:subject "사회" ;
+    edu:learningResource <https://www.moi.go.kr/branches_of_government_5> .
+
+achievement:5사08-03
+    rdf:type edu:AchievementStandard ;
+    dc:title "민주주의에서 미디어의 의미와 역할을 이해하고, 미디어 내용을 비판적으로 분석한다" ;
+    edu:subject "사회" ;
+    edu:learningResource <https://www.moi.go.kr/media_analysis_5> .
+
+#############################
+### 5학년 과학 성취기준 ###
+#############################
+
+achievement:5과01-01
+    rdf:type edu:AchievementStandard ;
+    dc:title "지층의 특징과 형성 과정을 관찰하고 모형으로 표현한다" ;
+    edu:subject "과학" ;
+    edu:learningResource <https://www.sciencekids.co.nz/geology/rock_layers_5.html> .
+
+achievement:5과01-02
+    rdf:type edu:AchievementStandard ;
+    dc:title "지층이 퇴적암으로 이루어짐을 알고, 알갱이 크기에 따라 분류할 수 있다" ;
+    edu:subject "과학" ;
+    edu:learningResource <https://www.sciencekids.co.nz/geology/sedimentary_rocks_5.html> .
+
+achievement:5과01-03
+    rdf:type edu:AchievementStandard ;
+    dc:title "화석의 생성 과정을 모형으로 설명하고 과거 생물과 환경을 추리한다" ;
+    edu:subject "과학" ;
+    edu:learningResource <https://www.sciencekids.co.nz/paleontology/fossils_5.html> .
+
+achievement:5과02-01
+    rdf:type edu:AchievementStandard ;
+    dc:title "물체를 보기 위해 빛이 있어야 함을 알고, 빛의 성질에 흥미를 느낀다" ;
+    edu:subject "과학" ;
+    edu:learningResource <https://phet.colorado.edu/en/simulation/legacy/geometric-optics> .
+
+achievement:5과02-02
+    rdf:type edu:AchievementStandard ;
+    dc:title "빛이 직진, 반사, 굴절하는 성질을 관찰하고 설명한다" ;
+    edu:subject "과학" ;
+    edu:learningResource <https://phet.colorado.edu/en/simulation/legacy/geometric-optics> .
+
+achievement:5과02-03
+    rdf:type edu:AchievementStandard ;
+    dc:title "거울과 렌즈의 쓰임새를 조사하고 창의적으로 장치를 만든다" ;
+    edu:subject "과학" ;
+    edu:learningResource <https://www.sciencekids.co.nz/light/mirrors_lenses_5.html> .
+
+achievement:5과03-01
+    rdf:type edu:AchievementStandard ;
+    dc:title "용해 현상을 이해하고, 용질 종류와 물 온도에 따라 녹는 양이 달라짐을 실험으로 확인한다" ;
+    edu:subject "과학" ;
+    edu:learningResource <https://www.chem4kids.com/files/matter_solubility_5.html> .
+
+achievement:5과03-02
+    rdf:type edu:AchievementStandard ;
+    dc:title "용질과 용매의 양에 따라 용액 진하기가 달라짐을 관찰하고 비교한다" ;
+    edu:subject "과학" ;
+    edu:learningResource <https://www.chem4kids.com/files/matter_solution_concentration_5.html> .
+
+achievement:5과03-03
+    rdf:type edu:AchievementStandard ;
+    dc:title "일상생활에서 용액 사용 사례를 조사하고 자료로 공유한다" ;
+    edu:subject "과학" ;
+    edu:learningResource <https://www.chem4kids.com/files/matter_solution_examples_5.html> .
+
+achievement:5과04-01
+    rdf:type edu:AchievementStandard ;
+    dc:title "뼈와 근육의 생김새를 관찰하고 모형으로 몸이 움직이는 원리를 설명한다" ;
+    edu:subject "과학" ;
+    edu:learningResource <https://www.sciencekids.co.nz/human_body/muscles_skeleton_5.html> .
